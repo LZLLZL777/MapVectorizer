@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f5f0" />
+    <meta name="description" content="智绘图源 MapVectorizer：从地图图像识别主色、恢复道路与分区，并导出可编辑的 GIS 成果。" />
+    <title>智绘图源 · MapVectorizer</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到正文</a>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="智绘图源首页">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="brand-name">智绘图源 <small>MAPVECTORIZER</small></span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#method">处理方法</a>
+        <a href="#cases">案例图集</a>
+        <a href="#studio">软件界面</a>
+      </nav>
+      <a class="header-link" href="https://github.com/LZLLZL777/MapVectorizer" target="_blank" rel="noopener noreferrer">项目仓库 <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main id="main">
+      <section class="hero page-shell" id="top" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="signal-dot"></span> MAP IMAGE → GIS DATA <span class="eyebrow-line"></span> STUDIO V2.0</p>
+          <h1 id="hero-title">让规划图件<br /><em>成为空间数据。</em></h1>
+          <p class="hero-lede">面向规划图、土地利用图与基准地价图的半自动矢量化工具。通过颜色识别、空间约束恢复与共享边界处理，将图像转化为可编辑的 GIS 面数据。</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#cases">查看处理案例 <span aria-hidden="true">↗</span></a>
+            <a class="button button-text" href="#method">了解处理过程 <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-facts" aria-label="项目概况">
+            <div><strong>08</strong><span>展示案例</span></div>
+            <div><strong>03</strong><span>对照视角</span></div>
+            <div><strong>SHP</strong><span>GIS 成果</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-frame">
+            <div class="frame-top"><span>CASE PREVIEW / 01</span><span>原图 / 矢量 / 细节</span></div>
+            <img src="./assets/cases/01.png" width="3300" height="1240" alt="原图、GIS 平滑结果与局部细节三列对照示例" fetchpriority="high" />
+            <div class="frame-bottom"><span class="line-swatch"></span> 以原图像素坐标对齐 GIS 平滑结果 <span>↗</span></div>
+          </div>
+          <span class="hero-coordinate" aria-hidden="true">RASTER / VECTOR</span>
+        </div>
+      </section>
+
+      <div class="section-rule page-shell" aria-hidden="true"><span>01</span><span>WORKFLOW</span><span>↓</span></div>
+      <section class="method page-shell" id="method" aria-labelledby="method-title">
+        <div class="section-heading">
+          <div><p class="kicker">从图像到空间数据</p><h2 id="method-title">从原始图件到 GIS 成果</h2></div>
+          <p>不是把整张图一键“变清晰”，而是先确定研究范围、识别颜色，再分别处理主色区域与道路，最后检查并输出空间数据。</p>
+        </div>
+        <div class="step-grid">
+          <article class="step"><span class="step-number">01 / ROI</span><h3>确定研究区</h3><p>加载原始图件，用全图、矩形或多边形圈定需要处理的范围，避免图例和边框进入识别。</p><span class="step-arrow" aria-hidden="true">↗</span></article>
+          <article class="step"><span class="step-number">02 / COLOR</span><h3>识别与补充主色</h3><p>自动统计主要颜色；若遗漏了面积较小的类别，可以在原图上拾色，并单独决定保留或删除。</p><span class="step-arrow" aria-hidden="true">↗</span></article>
+          <article class="step"><span class="step-number">03 / RECOVERY</span><h3>恢复分区与道路</h3><p>为各类别设置容差、优先级和禁区，按需要加入道路竞争，生成主色或主色加道路成果。</p><span class="step-arrow" aria-hidden="true">↗</span></article>
+          <article class="step"><span class="step-number">04 / GIS</span><h3>导出平滑面数据</h3><p>对结果进行拓扑整理和边界平滑，输出带 RGB 类别字段的 SHP，方便继续在 GIS 中编辑。</p><span class="step-arrow" aria-hidden="true">↗</span></article>
+        </div>
+      </section>
+
+      <section class="technology page-shell" aria-labelledby="tech-title">
+        <div class="tech-intro"><p class="kicker">CORE TECHNOLOGY / 核心技术</p><h2 id="tech-title">不止于颜色提取。</h2><p>将图像中的颜色信息与空间结构结合，让恢复过程可控、结果可检查。</p></div>
+        <div class="tech-grid">
+          <article><span>01 · SEEDS</span><h3>可靠种子与方向支撑</h3><p>通过连通域筛选和多方向双侧验证，约束遮挡区域的恢复，减少无依据的扩张。</p></article>
+          <article><span>02 · COMPETITION</span><h3>道路与地类联合竞争</h3><p>将道路作为复合颜色类别，结合二级研究区、优先级和禁区进行统一处理。</p></article>
+          <article><span>03 · TOPOLOGY</span><h3>共享边界与拓扑校验</h3><p>补齐有效范围内的空白，整理碎斑，对公共边界统一平滑并检查覆盖范围。</p></article>
+        </div>
+      </section>
+      <div class="section-rule page-shell" aria-hidden="true"><span>02</span><span>CASE STUDIES</span><span>↓</span></div>
+      <section class="cases-section page-shell" id="cases" aria-labelledby="cases-title">
+        <div class="section-heading cases-heading">
+          <div><p class="kicker">处理前后 / 实例图集</p><h2 id="cases-title">真实图件，处理前后对照</h2></div>
+          <p>每个案例都按“原图、GIS 平滑结果、局部细节”排列。点击图片可切换单列视角，放大查看边界与道路。</p>
+        </div>
+        <div class="gallery-toolbar">
+          <div class="filter-group" role="group" aria-label="筛选案例">
+            <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">全部 <span>08</span></button>
+            <button class="filter" type="button" data-filter="road" aria-pressed="false">主色与道路</button>
+            <button class="filter" type="button" data-filter="land" aria-pressed="false">主色</button>
+          </div>
+          <span class="gallery-caption"><span id="case-count" aria-live="polite">显示 8 / 8 个案例</span></span>
+        </div>
+        <div class="case-grid" id="case-grid"></div>
+      </section>
+
+      <div class="section-rule page-shell" aria-hidden="true"><span>03</span><span>THE STUDIO</span><span>↓</span></div>
+      <section class="studio page-shell" id="studio" aria-labelledby="studio-title">
+        <div class="section-heading">
+          <div><p class="kicker">软件界面 / MapVectorizer Studio</p><h2 id="studio-title">可视化桌面工作台</h2></div>
+          <p>从研究区到主色列表，再到道路设置与 GIS 导出，操作和结果都保留在同一工作界面中。</p>
+        </div>
+        <div class="studio-layout">
+          <figure class="studio-main"><img src="./assets/ui/palette.png" width="1920" height="1020" loading="lazy" alt="智绘图源界面中的研究区与主色识别设置" /><figcaption><span>01</span> 研究区与主色</figcaption></figure>
+          <div class="studio-side">
+            <figure><img src="./assets/ui/recovery.png" width="1920" height="1020" loading="lazy" alt="智绘图源主色和道路恢复结果" /><figcaption><span>02</span> 恢复结果预览</figcaption></figure>
+            <figure><img src="./assets/ui/gis.png" width="1920" height="1020" loading="lazy" alt="GIS 矢量导出界面" /><figcaption><span>03</span> GIS 矢量导出</figcaption></figure><div class="studio-note"><span class="note-icon" aria-hidden="true">◇</span><p>支持研究区、类别参数、恢复结果预览与 GIS 导出。无地理参考的图件需另行配准，输出成果仍需专业检查。</p><a href="https://github.com/LZLLZL777/MapVectorizer" target="_blank" rel="noopener noreferrer">查看项目与版本说明 ↗</a></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing page-shell" aria-labelledby="closing-title">
+        <p class="kicker">MAPVECTORIZER / OPEN PROJECT</p>
+        <h2 id="closing-title">让图件从展示材料，<br />变成可继续工作的数据。</h2>
+        <a class="button button-light" href="https://github.com/LZLLZL777/MapVectorizer" target="_blank" rel="noopener noreferrer">前往 GitHub 项目仓库 ↗</a>
+      </section>
+      <button class="back-top" id="back-top" type="button" aria-label="返回顶部" hidden>↑</button>
+    </main>
+
+    <footer class="site-footer page-shell"><span>智绘图源 / MapVectorizer</span><span>地图图像分区恢复与 GIS 导出 · 项目展示</span><a href="#top">回到顶部 ↑</a></footer>
+
+    <dialog class="case-dialog" id="case-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-header"><div><p id="dialog-meta">CASE STUDY</p><h2 id="dialog-title"></h2></div><button class="close-dialog" type="button" aria-label="关闭案例">×</button></div>
+      <div class="dialog-controls" role="group" aria-label="图片视角">
+        <button type="button" data-view="all" class="is-active">三列总览</button>
+        <button type="button" data-view="original">原图</button>
+        <button type="button" data-view="result">平滑结果</button>
+        <button type="button" data-view="detail">局部细节</button>
+      </div>
+      <div class="dialog-media"><img id="dialog-image" alt="" /><canvas id="dialog-canvas" width="980" height="980" hidden aria-label="案例单列视角"></canvas></div>
+      <div class="dialog-footer"><div class="case-navigation"><button id="prev-case" type="button">← 上一案例</button><button id="next-case" type="button">下一案例 →</button></div><p>在手机上可切换单列；完整图片可在新标签中查看原尺寸。</p><a id="open-full-image" href="#" target="_blank" rel="noopener noreferrer">查看原尺寸 ↗</a></div>
+    </dialog>
+  </body>
+</html>
