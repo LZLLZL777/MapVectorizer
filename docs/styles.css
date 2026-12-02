@@ -206,3 +206,13 @@ h1 {font-size:clamp(42px,4.7vw,72px);letter-spacing:-.045em;}
 .back-top {position:fixed;bottom:24px;right:24px;z-index:4;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--ink);color:white;cursor:pointer;box-shadow:0 4px 16px #0002;}
 @media(max-width:1050px){.technology{grid-template-columns:1fr;}.hero{gap:28px;}.site-header{gap:18px;}.brand{min-width:190px;}}
 @media(max-width:700px){.site-header{height:68px;}.brand{min-width:0;}.hero{min-height:0;padding-block:42px 55px;}.technology{padding:25px;margin-bottom:48px;}.tech-grid{grid-template-columns:1fr;gap:20px;}.studio-side{grid-template-columns:1fr;}.case-dialog{border-radius:0;}.back-top{bottom:16px;right:16px;}.dialog-footer p{margin-top:12px;}}
+
+/* Software demonstration */
+.demo { padding-block: 86px 100px; }
+.demo-frame { margin:0; background:var(--white); border:1px solid var(--line); border-radius:8px; overflow:hidden; box-shadow:0 18px 55px #18343c12; }
+.demo-frame .frame-top { padding:16px 20px; }
+.demo-frame video { display:block; width:100%; aspect-ratio:1918 / 1018; background:#142f36; object-fit:contain; }
+.demo-footer { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 20px; border-top:1px solid var(--line); font-size:12px; color:var(--ink-soft); }
+.demo-footer a { color:var(--teal-dark); font-weight:700; text-decoration:none; }
+@media(max-width:1050px){.site-nav{gap:16px;}}
+@media(max-width:700px){.demo{padding-block:58px 68px;}.demo-footer{flex-wrap:wrap;}.demo-frame .frame-top{padding:12px;}}
