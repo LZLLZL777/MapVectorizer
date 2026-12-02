@@ -59,11 +59,12 @@
         </div>
         <figure class="demo-frame">
           <div class="frame-top"><span><span class="line-swatch" style="display:inline-block;vertical-align:middle;margin-right:8px"></span>MAPVECTORIZER / DEMO</span><span>原始演示视频 · MP4</span></div>
-          <video controls preload="none" playsinline poster="./assets/ui/palette.png" aria-label="智绘图源软件操作演示">
-            <source src="https://github.com/LZLLZL777/MapVectorizer/releases/download/website-assets/demo4.mp4" type="video/mp4" />
+          <video onerror="document.getElementById('demo-error').hidden=false" controls preload="metadata" playsinline poster="./assets/ui/palette.png" aria-label="智绘图源软件操作演示">
+            <source src="https://github.com/LZLLZL777/MapVectorizer/releases/download/website-assets/demo4.mp4" type="video/mp4" onerror="document.getElementById('demo-error').hidden=false" />
             当前浏览器不支持视频播放，请使用下方链接下载。
           </video>
-          <figcaption class="demo-footer"><span>点击播放加载视频 · 原始画质 · 建议全屏观看</span><a href="https://github.com/LZLLZL777/MapVectorizer/releases/download/website-assets/demo4.mp4">下载原始视频 ↗</a></figcaption>
+          <p id="demo-error" hidden role="status" style="padding:16px 20px;margin:0;color:var(--ink-soft)">视频加载失败，请检查网络或前往 <a href="https://github.com/LZLLZL777/MapVectorizer/releases">Release 附件页面</a> 获取视频。</p>
+          <figcaption class="demo-footer"><span>原始画质 · 若无法播放，请前往 Release 获取视频</span><a href="https://github.com/LZLLZL777/MapVectorizer/releases/download/website-assets/demo4.mp4">下载原始视频 ↗</a><a href="https://github.com/LZLLZL777/MapVectorizer/releases">查看 Release 附件 ↗</a></figcaption>
         </figure>
       </section>
 
